@@ -209,7 +209,29 @@ st.write(
 # Let the user enter a CAMIS number
 camis_input = st.text_input("Enter CAMIS Number")
 
+# ADD SKILL TAG HERE (replace this line, do not add a new one)
+# check what the user typed before searching for it
+# a CAMIS number has to be a whole number above zero
+camis_is_valid = False
+
 if camis_input:
+    try:
+        # int() gives a ValueError if the text is not a whole number
+        camis_number = int(camis_input.strip())
+
+        if camis_number <= 0:
+            st.error("A CAMIS number must be greater than zero.")
+        else:
+            camis_is_valid = True
+
+    except ValueError:
+        st.error(
+            "A CAMIS number uses digits only, for example 40715360. "
+            "Please try again."
+        )
+
+# only search when the input passed the check
+if camis_is_valid:
     # Find all violation records for the selected coffee shop
     coffee_shop_violations = violations_df[
         violations_df["camis"].astype(str) == camis_input.strip()
