@@ -4,8 +4,8 @@ Section:     CS230-4
 Dataset:     Manhattan Coffee Shop Violations (NYC Restaurant Inspections)
 Source:      NYC Department of Health: Restaurant Inspection Results
 App URL:     https://manhattan-coffee-shops.streamlit.app/
-LLM(s) used: Claude (ADD any other AI tools the group used)
-References:  (ADD any websites or documentation the group used)
+LLM(s) used: Claude, ChatGPT
+References:  None
 
 Description:
 A store finder for people in Manhattan looking for a coffee shop to try.
@@ -209,7 +209,7 @@ st.write(
 # Let the user enter a CAMIS number
 camis_input = st.text_input("Enter CAMIS Number")
 
-# ADD SKILL TAG HERE (replace this line, do not add a new one)
+# [input_check]
 # check what the user typed before searching for it
 # a CAMIS number has to be a whole number above zero
 camis_is_valid = False
@@ -329,7 +329,7 @@ matching_df = past_year_df[
 ]
 matching_df = matching_df.sort_values("score")
 
-# [manual_cal]
+# [manual_calc]
 # adds the scores, count, find average
 if len(matching_df) == 0:
     st.warning("No coffee shops scored in this range in the past year.")
