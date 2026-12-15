@@ -1,8 +1,26 @@
+"""
+Names:       Ella Carney, Lauren Shaffer, Caroline Felser, Eric Sidlauskas (Group 6)
+Section:     CS230-4
+Dataset:     Manhattan Coffee Shop Violations (NYC Restaurant Inspections)
+Source:      NYC Department of Health: Restaurant Inspection Results
+App URL:     https://manhattan-coffee-shops.streamlit.app/
+LLM(s) used: Claude (ADD any other AI tools the group used)
+References:  (ADD any websites or documentation the group used)
+
+Description:
+A store finder for people in Manhattan looking for a coffee shop to try.
+The user can find coffee shops in a ZIP code with a chosen health
+inspection grade, look up the violations a shop has received, and see
+which shops scored in a chosen range during the past year.
+"""
+
 import pandas as pd
 import streamlit as st
 import matplotlib.pyplot as plt 
 import pydeck as pdk 
 
+# [ai_rewrite]
+# simplified the title 
 st.set_page_config(
     page_title="Manhattan Coffee Shop Explorer",
     page_icon="☕",
@@ -11,9 +29,18 @@ st.set_page_config(
 
 df = pd.read_csv("manhattan_coffee_shop_violations.csv")
 
-# Clean coffee shop names and street names
-df["dba"] = df["dba"].str.strip().str.title()
-df["street"] = df["street"].str.strip().str.title()
+# [str_clean]
+# clean the messy text columns (shop names and street names) with string methods. 
+raw_text_df = df[["dba", "street"]].copy()
+
+for column in ["dba", "street"]:
+    df[column] =(
+        df[column]
+        .str.strip() # remove space
+        .str.split() # spilt
+        .str.join(' ') # join with single spaces
+        .str.title() #capitalize 
+    )
 
 # Convert inspection dates to datetime
 df["inspection_date"] = pd.to_datetime(
@@ -69,6 +96,8 @@ st.write(
 # multi-select option for each zip code
 zip_options = sorted(shops_df["zipcode"].dropna().unique())
 
+# [list_comp]
+# This creates the list to create the drop down for the zip codes.  
 # drop down options
 grade_options = sorted(shops_df["grade"].unique())
 
@@ -257,7 +286,8 @@ one_year_ago = latest_date - pd.DateOffset(years=1)
 past_year_df = inspections_df[
     inspections_df["inspection_date"] >= one_year_ago
 ]
-
+# [dict_driven]
+# dictionary created to hold scores and color for the choice 
 # Each dropdown choice is tied to its lowest score, highest score,
 # and the color used for it on the chart
 score_ranges = {
@@ -277,6 +307,8 @@ matching_df = past_year_df[
 ]
 matching_df = matching_df.sort_values("score")
 
+# [manual_cal]
+# adds the scores, count, find average
 if len(matching_df) == 0:
     st.warning("No coffee shops scored in this range in the past year.")
 else:
